@@ -59,4 +59,3 @@ git push
 # traz cópia de repositório remoto para ambiente local
 git clone <link-repositório-remoto>
 ```
-
