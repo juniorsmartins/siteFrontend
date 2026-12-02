@@ -32,20 +32,13 @@
 **Explicação do restaurante**: React (garçon), componentes (cozinheiro), hooks (ferramentas do cozinheiro), propriedades (ingredientes), render (cliente faz pedido - etapa 1 de acionar, pedido entregue à cozinha - etapa 2 de renderizar, prato pronto e cliente servido - etapa 3 de comprometer-se - DOM modificado). 
 
 
-### Padrões de nomenclatura
-
-1. camelCase
-2. PascalCase
-3. snake_case
-4. kebab-case
-
-
 ### Criar projeto
 
 ```bash
 # criar o projeto usando o Vite
 npm create vite@latest
 ```
+
 
 ## Comandos úteis
 
@@ -68,3 +61,12 @@ npm run dev
 
 
 ```
+
+
+## Padrões de nomenclatura
+
+1. camelCase
+2. PascalCase
+3. snake_case
+4. kebab-case
+
