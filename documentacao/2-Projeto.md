@@ -45,7 +45,7 @@ npm create vite@latest
 ```bash
 # atualizar versão do node.js (use LTS)
 nvm install versao-desejada
-nvm install 26.13.1
+nvm install 26.14.0
 
 # atualizar globalmente (-g) a versão do npm 
 npm install -g npm@latest
