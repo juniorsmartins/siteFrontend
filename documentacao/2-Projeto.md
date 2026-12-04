@@ -31,7 +31,9 @@
 
 **Explicação do restaurante**: React (garçon), componentes (cozinheiro), hooks (ferramentas do cozinheiro), propriedades (ingredientes), render (cliente faz pedido - etapa 1 de acionar, pedido entregue à cozinha - etapa 2 de renderizar, prato pronto e cliente servido - etapa 3 de comprometer-se - DOM modificado). 
 
-[**React Router**](https://reactrouter.com/): É uma biblioteca que permite criar rotas no React. Ex: definir que /home deve exibir o componente Home, que /sobre deve exibir o componente Sobre, que /contato deve exibir o componente Contato, etc. É ela quem faz o site parecer uma SPA, trocando o conteúdo da página sem recarregar a página inteira. 
+[**React Router**](https://reactrouter.com/): React Router é um roteador multiestratégia para React. Você pode usá-lo ao máximo como um framework React ou de forma minimalista. Existem três maneiras principais, ou "modos", de usá-lo em seu aplicativo: declarativa, dados e framework.
+
+Permite criar rotas no React. Ex: definir que /home deve exibir o componente Home, que /sobre deve exibir o componente Sobre, que /contato deve exibir o componente Contato, etc. É ela quem faz o site parecer uma SPA, trocando o conteúdo da página sem recarregar a página inteira. 
 
 
 ### Criar projeto

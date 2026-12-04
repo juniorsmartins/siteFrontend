@@ -58,4 +58,9 @@ git push
 
 # traz cópia de repositório remoto para ambiente local
 git clone <link-repositório-remoto>
+
+# Para desfazer um git add . (remover todos os arquivos da área de stage, sem apagar as suas alterações no código), use um dos dois (restore mais atual):
+git restore --staged .
+git reset
+
 ```
