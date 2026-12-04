@@ -18,7 +18,7 @@ test('get started link', async ({ page }) => {
 });
 
 test('Verificar o nome do site no cabeçalho.', async ({ page }) => {
-  await page.goto('localhost:5173');
+  await page.goto('http://localhost:5173');
 
   // await expect(page).toHaveTitle('Kortex News')
   await expect(page).toHaveTitle(/Kortex News/);
