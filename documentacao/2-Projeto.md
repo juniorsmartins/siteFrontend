@@ -41,6 +41,14 @@ Permite criar rotas no React. Ex: definir que /home deve exibir o componente Hom
 ```bash
 # criar o projeto usando o Vite
 npm create vite@latest
+
+# baixa dependências e cria pasta node_modules (precisa com Vite)
+npm i
+
+# instalar roteador multiestratégia para React (React Router)
+npm install react-router
+npm install react-router@8.5.3
+
 ```
 
 
@@ -59,6 +67,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 
 # lê o arquivo de configuração do projeto (package.json) e baixa todas as dependências e bibliotecas (cria pasta node_modules)
 npm install
+npm i
 
 # inicia o servidor de desenvolvimento (abre o site no navegador)
 npm run dev
@@ -74,3 +83,11 @@ npm run dev
 3. snake_case
 4. kebab-case
 
+
+## Referência
+
+1. [React Router](https://reactrouter.com/home)
+2. []()
+3. []()
+4. []()
+5. []()
