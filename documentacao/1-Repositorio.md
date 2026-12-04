@@ -4,6 +4,7 @@
 2. Link repositório remoto;
 3. Comandos úteis de Git;
 
+
 ## 1. Como iniciar repositório
 
 
@@ -28,9 +29,11 @@ git remote add origin https://github.com/juniorsmartins/siteFrontend.git
 git push -u origin master
 ```
 
+
 ## 2. Repositório remoto
 
 [Link](https://github.com/juniorsmartins/siteFrontend.git)
+
 
 ## 3. Comandos úteis do Git
 
@@ -55,5 +58,9 @@ git push
 
 # traz cópia de repositório remoto para ambiente local
 git clone <link-repositório-remoto>
-```
 
+# Para desfazer um git add . (remover todos os arquivos da área de stage, sem apagar as suas alterações no código), use um dos dois (restore mais atual):
+git restore --staged .
+git reset
+
+```

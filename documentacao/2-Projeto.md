@@ -31,13 +31,9 @@
 
 **Explicação do restaurante**: React (garçon), componentes (cozinheiro), hooks (ferramentas do cozinheiro), propriedades (ingredientes), render (cliente faz pedido - etapa 1 de acionar, pedido entregue à cozinha - etapa 2 de renderizar, prato pronto e cliente servido - etapa 3 de comprometer-se - DOM modificado). 
 
+[**React Router**](https://reactrouter.com/): React Router é um roteador multiestratégia para React. Você pode usá-lo ao máximo como um framework React ou de forma minimalista. Existem três maneiras principais, ou "modos", de usá-lo em seu aplicativo: declarativa, dados e framework.
 
-### Padrões de nomenclatura
-
-1. camelCase
-2. PascalCase
-3. snake_case
-4. kebab-case
+Permite criar rotas no React. Ex: definir que /home deve exibir o componente Home, que /sobre deve exibir o componente Sobre, que /contato deve exibir o componente Contato, etc. É ela quem faz o site parecer uma SPA, trocando o conteúdo da página sem recarregar a página inteira. 
 
 
 ### Criar projeto
@@ -45,14 +41,23 @@
 ```bash
 # criar o projeto usando o Vite
 npm create vite@latest
+
+# baixa dependências e cria pasta node_modules (precisa com Vite)
+npm i
+
+# instalar roteador multiestratégia para React (React Router)
+npm install react-router
+npm install react-router@8.5.3
+
 ```
+
 
 ## Comandos úteis
 
 ```bash
 # atualizar versão do node.js (use LTS)
 nvm install versao-desejada
-nvm install 26.13.1
+nvm install 26.14.0
 
 # atualizar globalmente (-g) a versão do npm 
 npm install -g npm@latest
@@ -62,9 +67,27 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 
 # lê o arquivo de configuração do projeto (package.json) e baixa todas as dependências e bibliotecas (cria pasta node_modules)
 npm install
+npm i
 
 # inicia o servidor de desenvolvimento (abre o site no navegador)
 npm run dev
 
 
 ```
+
+
+## Padrões de nomenclatura
+
+1. camelCase
+2. PascalCase
+3. snake_case
+4. kebab-case
+
+
+## Referência
+
+1. [React Router](https://reactrouter.com/home)
+2. []()
+3. []()
+4. []()
+5. []()
