@@ -6,10 +6,10 @@ import styles from "./home.module.css";
 
 export function Home() {
     return (
-        <div className={styles.container}>
+        <main className={styles.main}>
             <Header />
             <Capa />
             <Footer />
-        </div>
+        </main>
     )
 }
