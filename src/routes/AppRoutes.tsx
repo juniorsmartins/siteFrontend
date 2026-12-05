@@ -7,7 +7,7 @@ export function AppRoutes() {
 
     return (
         <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" index element={<Home />} />
             <Route path="/sobre" element={<Sobre />} />
             <Route path="/contato" element={<Contato />} />
         </Routes>
