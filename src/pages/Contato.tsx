@@ -12,8 +12,9 @@ export function Contato() {
 
             <div className={styles.containerGrid}>
                 <aside className={styles.asideCard}>
+
                     <h3>Informações da Redação</h3>
-                    <p>Entre em contato diretamente pelos nossos canais oficiais ou utilize o formulário ao lado.</p>
+                    <p>Entre em contato pelos nossos canais oficiais ou utilize o formulário ao lado.</p>
 
                     <div className={styles.asideItem}>
                         <div className={styles.asideIcon}><i className="bi bi-envelope-fill"></i></div>
