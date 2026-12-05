@@ -1,5 +1,6 @@
 import "../global.css";
 import styles from './contato.module.css';
+import { Button } from "../components/Button";
 
 export function Contato() {
     return (
@@ -42,9 +43,26 @@ export function Contato() {
                 </aside>
 
                 <section className={styles.sectionCard}>
-                    <h3>Bloco formulário</h3>
-                    <form>
-
+                    <form id="form-contato">
+                        <div>
+                            <div>
+                                <label>Nome</label>
+                                <input type="text" placeholder="Digite seu nome completo" required></input>
+                            </div>
+                            <div>
+                                <label>E-mail</label>
+                                <input type="email" placeholder="Digite seu e-mail" required></input>
+                            </div>
+                        </div>
+                        <div>
+                            <label>Motivo do contato</label>
+                            <select></select>
+                        </div>
+                        <div>
+                            <label>Sua mensagem</label>
+                            <textarea placeholder="Digite sua mensagem" required></textarea>
+                        </div>
+                        <Button text="Enviar" />
                     </form>
                 </section>
             </div>
