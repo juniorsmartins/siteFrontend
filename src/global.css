@@ -73,6 +73,8 @@ h4 {
 /* ---------- Links ---------- */
 
 a {
+    cursor: pointer;
+
     color: var(--color-accent);
     font-family: var(--font-ui);
 }
@@ -85,5 +87,12 @@ a:hover {
 /* ---------- Títulos ---------- */
 
 button {
+    cursor: pointer;
+
+    color: var(--color-accent);
     font-family: var(--font-ui);
+}
+
+button:hover {
+    color: var(--color-text);
 }

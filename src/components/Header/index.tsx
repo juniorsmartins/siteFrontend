@@ -16,9 +16,9 @@ export function Header() {
             </div>
             <nav className={styles.nav}>
                 <ul>
-                    <li>Home</li>
-                    <li>Sobre</li>
-                    <li>Contato</li>
+                    <li> <a href="/">Home</a> </li>
+                    <li> <a href="/sobre">Sobre</a> </li>
+                    <li> <a href="/contato">Contato</a> </li>
                 </ul>
             </nav>
         </header>

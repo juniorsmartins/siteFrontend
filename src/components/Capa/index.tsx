@@ -4,7 +4,7 @@ import { Button } from "../Button";
 export function Capa() {
 
     return (
-        <section className={styles.capaSection}>
+        <section className={styles.section}>
             <h1>Hello World!</h1>
             <a>Link Teste</a>
             <Button text="Clique Aqui!" />
