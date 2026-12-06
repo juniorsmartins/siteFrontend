@@ -1,14 +1,44 @@
 import "../global.css";
 import styles from './contato.module.css';
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod"
+import * as z from "zod"
 import { Button } from "../components/Button";
 
+const schema = z.object({
+    name: z.string()
+        .min(1, "Campo obrigatório")
+        .min(3, "Digite pelo menos 3 caracteres."),
+
+    email: z.email("E-mail inválido"),
+
+    reason: z.string()
+        .min(1, "Campo obrigatório"),
+
+    message: z.string()
+        .min(1, "Campo obrigatório")
+        .min(10, "Digite pelo menos dez caracteres."),
+});
+
+type Schema = z.infer<typeof schema>
+
 export function Contato() {
+
+    const { register, handleSubmit, formState: { errors } } = useForm<Schema>({
+        resolver: zodResolver(schema)
+    });
+
+    function onSubmit(data: Schema) {
+        console.log(data);
+        console.log("Formulário enviado com sucesso.");
+    }
+
     return (
         <main className={styles.main} >
 
             <div className={styles.containerHat}>
-                <h1 className={styles.title}>Fale Conosco</h1>
-                <h2 className={styles.subtitle}>Suas opiniões, sugestões de pauta e dúvidas são fundamentais para nosso trabalho.</h2>
+                <h1 className={styles.hatTitle}>Fale Conosco</h1>
+                <h2 className={styles.hatSubtitle}>Suas opiniões, sugestões de pauta e dúvidas são fundamentais para nosso trabalho.</h2>
             </div>
 
             <div className={styles.containerGrid}>
@@ -43,27 +73,49 @@ export function Contato() {
                 </aside>
 
                 <section className={styles.sectionCard}>
-                    <form id="form-contato">
-                        <div>
-                            <div>
-                                <label>Nome</label>
-                                <input type="text" placeholder="Digite seu nome completo" required></input>
+
+                    <form id="form-contato" onSubmit={handleSubmit(onSubmit)} >
+
+                        <div className={styles.formRow}>
+                            <div className={styles.formColumn}>
+                                <label className="formLabel">Nome</label>
+                                <input type="text"
+                                    {...register("name")}
+                                    placeholder="Digite seu nome completo" ></input>
+                                <p>{errors.name?.message}</p>
                             </div>
-                            <div>
-                                <label>E-mail</label>
-                                <input type="email" placeholder="Digite seu e-mail" required></input>
+                            <div className={styles.formColumn}>
+                                <label className="formLabel">E-mail</label>
+                                <input type="email"
+                                    {...register("email")}
+                                    placeholder="Digite seu e-mail" ></input>
+                                <p>{errors.email?.message}</p>
                             </div>
                         </div>
-                        <div>
-                            <label>Motivo do contato</label>
-                            <select></select>
+
+                        <div className={styles.formColumn}>
+                            <label className="formLabel">Motivo do contato</label>
+                            <select id="formReason" {...register("reason")} defaultValue={""} >
+                                <option value="" disabled >Selecione uma opção</option>
+                                <option value="suggestion">Sugestão de Pauta / Denúncia</option>
+                                <option value="correction">Correção de Conteúdo</option>
+                                <option value="advertising">Publicidade / Comercial</option>
+                                <option value="questions">Dúvidas Gerais</option>
+                                <option value="others">Outro Assunto</option>
+                            </select>
+                            <p>{errors.reason?.message}</p>
                         </div>
-                        <div>
-                            <label>Sua mensagem</label>
-                            <textarea placeholder="Digite sua mensagem" required></textarea>
+
+                        <div className={styles.formColumn}>
+                            <label className="formLabel">Mensagem</label>
+                            <textarea id="formMessage" {...register("message")} rows={5} placeholder="Digite sua mensagem" ></textarea>
+                            <p>{errors.message?.message}</p>
                         </div>
-                        <Button text="Enviar" />
+
+                        <Button type="submit" text="Enviar" />
+
                     </form>
+
                 </section>
             </div>
 

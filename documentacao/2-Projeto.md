@@ -35,6 +35,8 @@
 
 Permite criar rotas no React. Ex: definir que /home deve exibir o componente Home, que /sobre deve exibir o componente Sobre, que /contato deve exibir o componente Contato, etc. É ela quem faz o site parecer uma SPA, trocando o conteúdo da página sem recarregar a página inteira. 
 
+[**React Hook Form](https://react-hook-form.com/): uma biblioteca de formulários React de alto desempenho, flexível e extensível, com validação fácil de usar.
+
 
 ### Criar projeto
 
@@ -49,6 +51,15 @@ npm i
 npm install react-router
 npm install react-router@8.5.3
 
+# instalar biblioteca de formulários e validação do React (React Hook Form)
+npm install react-hook-form
+npm install react-hook-form@7.93.0
+
+# instala resolvedor React Hook Form (precisa para validação de formulários. Pode usar junto com Zod, Yup, Joi, Vest e Ajv)
+npm install @hookform/resolvers
+
+# instala biblioteca de validação (Zod)
+npm install zod
 ```
 
 
@@ -71,8 +82,6 @@ npm i
 
 # inicia o servidor de desenvolvimento (abre o site no navegador)
 npm run dev
-
-
 ```
 
 
@@ -86,8 +95,8 @@ npm run dev
 
 ## Referência
 
-1. [React Router](https://reactrouter.com/home)
-2. []()
+1. [React Router](https://reactrouter.com/home);
+2. [React Hook Form](https://react-hook-form.com/);
 3. []()
 4. []()
 5. []()
