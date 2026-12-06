@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
 import { Button } from "../components/Button";
+import { sendMessage } from "../services/api"
 
 const schema = z.object({
     name: z.string()
@@ -36,8 +37,9 @@ export function Contato() {
         resolver: zodResolver(schema)
     });
 
-    function onSubmit(data: Schema) {
+    async function onSubmit(data: Schema) {
         console.log(data);
+        await sendMessage(data);
         console.log("Formulário enviado com sucesso.");
     }
 
