@@ -10,11 +10,10 @@ const schema = z.object({
         .min(1, "Campo obrigatório")
         .min(3, "Digite pelo menos 3 caracteres."),
 
-    email: z.string()
-        .min(1, "Campo obrigatório")
-        .regex(/^\S+@\S+\.\S+$/, "E-mail inválido"),
+    email: z.email("E-mail inválido"),
 
-    reason: z.string(),
+    reason: z.string()
+        .min(1, "Campo obrigatório"),
 
     message: z.string()
         .min(1, "Campo obrigatório")
@@ -82,21 +81,21 @@ export function Contato() {
                                 <label className="formLabel">Nome</label>
                                 <input type="text"
                                     {...register("name")}
-                                    placeholder="Digite seu nome completo" required></input>
+                                    placeholder="Digite seu nome completo" ></input>
                                 <p>{errors.name?.message}</p>
                             </div>
                             <div className={styles.formColumn}>
                                 <label className="formLabel">E-mail</label>
                                 <input type="email"
                                     {...register("email")}
-                                    placeholder="Digite seu e-mail" required></input>
+                                    placeholder="Digite seu e-mail" ></input>
                                 <p>{errors.email?.message}</p>
                             </div>
                         </div>
                         <div className={styles.formColumn}>
                             <label className="formLabel">Motivo do contato</label>
-                            <select id="formReason" {...register("reason")} defaultValue={""} required>
-                                <option value="" disabled selected>Selecione uma opção</option>
+                            <select id="formReason" {...register("reason")} defaultValue={""} >
+                                <option value="" disabled >Selecione uma opção</option>
                                 <option value="suggestion">Sugestão de Pauta / Denúncia</option>
                                 <option value="correction">Correção de Conteúdo</option>
                                 <option value="advertising">Publicidade / Comercial</option>
@@ -107,7 +106,7 @@ export function Contato() {
                         </div>
                         <div className={styles.formColumn}>
                             <label className="formLabel">Mensagem</label>
-                            <textarea id="formMessage" {...register("message")} rows={5} placeholder="Digite sua mensagem" required></textarea>
+                            <textarea id="formMessage" {...register("message")} rows={5} placeholder="Digite sua mensagem" ></textarea>
                             <p>{errors.message?.message}</p>
                         </div>
 
