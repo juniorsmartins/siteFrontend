@@ -44,23 +44,30 @@ export function Contato() {
 
                 <section className={styles.sectionCard}>
                     <form id="form-contato">
-                        <div>
-                            <div>
-                                <label>Nome</label>
-                                <input type="text" placeholder="Digite seu nome completo" required></input>
+                        <div className={styles.formRow}>
+                            <div className={styles.formColumn}>
+                                <label className="formLabel">Nome</label>
+                                <input id="formName" type="text" placeholder="Digite seu nome completo" required></input>
                             </div>
-                            <div>
-                                <label>E-mail</label>
-                                <input type="email" placeholder="Digite seu e-mail" required></input>
+                            <div className={styles.formColumn}>
+                                <label className="formLabel">E-mail</label>
+                                <input id="formEmail" type="email" placeholder="Digite seu e-mail" required></input>
                             </div>
                         </div>
-                        <div>
-                            <label>Motivo do contato</label>
-                            <select></select>
+                        <div className={styles.formColumn}>
+                            <label className="formLabel">Motivo do contato</label>
+                            <select id="formReason" required>
+                                <option value="" disabled selected>Selecione uma opção</option>
+                                <option value="suggestion">Sugestão de Pauta / Denúncia</option>
+                                <option value="correction">Correção de Conteúdo</option>
+                                <option value="advertising">Publicidade / Comercial</option>
+                                <option value="questions">Dúvidas Gerais</option>
+                                <option value="others">Outro Assunto</option>
+                            </select>
                         </div>
-                        <div>
-                            <label>Sua mensagem</label>
-                            <textarea placeholder="Digite sua mensagem" required></textarea>
+                        <div className={styles.formColumn}>
+                            <label className="formLabel">Mensagem</label>
+                            <textarea id="formMessage" placeholder="Digite sua mensagem" required></textarea>
                         </div>
                         <Button text="Enviar" />
                     </form>

@@ -105,3 +105,93 @@
     flex-direction: column;
     gap: 1.25rem;
 }
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.formColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.formColumn label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+    letter-spacing: 0.01em;
+}
+
+.formColumn input,
+.formColumn select,
+.formColumn textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+
+    border: 1px solid var(--color-border);
+    border-radius: 0.45rem;
+
+    background-color: var(--color-bg);
+    color: var(--color-text);
+
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    line-height: 1.4;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formColumn input::placeholder,
+.formColumn textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.7;
+}
+
+.formColumn input:hover,
+.formColumn select:hover,
+.formColumn textarea:hover {
+    border-color: var(--color-accent);
+}
+
+.formColumn input:focus,
+.formColumn select:focus,
+.formColumn textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(91, 192, 190, 0.2);
+}
+
+.formColumn select {
+    cursor: pointer;
+    appearance: none;
+    padding-right: 2.5rem;
+}
+
+.formColumn select:invalid {
+    color: rgba(169, 182, 201, 0.7);
+}
+
+.formColumn select option {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+.formColumn select option[disabled] {
+    color: var(--color-text-muted);
+}
+
+.formColumn textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.sectionCard button {
+    align-self: flex-start;
+    height: auto;
+    padding: 0.7rem 1.75rem;
+    margin-top: 0.25rem;
+}
