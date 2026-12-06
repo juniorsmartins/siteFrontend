@@ -1,8 +1,39 @@
 import "../global.css";
 import styles from './contato.module.css';
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod"
+import * as z from "zod"
 import { Button } from "../components/Button";
 
+const schema = z.object({
+    name: z.string()
+        .min(1, "Campo obrigatório")
+        .min(3, "Digite pelo menos 3 caracteres."),
+
+    email: z.string()
+        .min(1, "Campo obrigatório")
+        .regex(/^\S+@\S+\.\S+$/, "E-mail inválido"),
+
+    reason: z.string(),
+
+    message: z.string()
+        .min(1, "Campo obrigatório")
+        .min(10, "Digite pelo menos dez caracteres."),
+});
+
+type Schema = z.infer<typeof schema>
+
 export function Contato() {
+
+    const { register, handleSubmit, formState: { errors } } = useForm<Schema>({
+        resolver: zodResolver(schema)
+    });
+
+    function onSubmit(data: Schema) {
+        console.log(data);
+        console.log("Formulário enviado com sucesso.");
+    }
+
     return (
         <main className={styles.main} >
 
@@ -43,20 +74,28 @@ export function Contato() {
                 </aside>
 
                 <section className={styles.sectionCard}>
-                    <form id="form-contato">
+
+                    <form id="form-contato" onSubmit={handleSubmit(onSubmit)} >
+
                         <div className={styles.formRow}>
                             <div className={styles.formColumn}>
                                 <label className="formLabel">Nome</label>
-                                <input id="formName" type="text" placeholder="Digite seu nome completo" required></input>
+                                <input type="text"
+                                    {...register("name")}
+                                    placeholder="Digite seu nome completo" required></input>
+                                <p>{errors.name?.message}</p>
                             </div>
                             <div className={styles.formColumn}>
                                 <label className="formLabel">E-mail</label>
-                                <input id="formEmail" type="email" placeholder="Digite seu e-mail" required></input>
+                                <input type="email"
+                                    {...register("email")}
+                                    placeholder="Digite seu e-mail" required></input>
+                                <p>{errors.email?.message}</p>
                             </div>
                         </div>
                         <div className={styles.formColumn}>
                             <label className="formLabel">Motivo do contato</label>
-                            <select id="formReason" required>
+                            <select id="formReason" {...register("reason")} defaultValue={""} required>
                                 <option value="" disabled selected>Selecione uma opção</option>
                                 <option value="suggestion">Sugestão de Pauta / Denúncia</option>
                                 <option value="correction">Correção de Conteúdo</option>
@@ -64,13 +103,18 @@ export function Contato() {
                                 <option value="questions">Dúvidas Gerais</option>
                                 <option value="others">Outro Assunto</option>
                             </select>
+                            <p>{errors.reason?.message}</p>
                         </div>
                         <div className={styles.formColumn}>
                             <label className="formLabel">Mensagem</label>
-                            <textarea id="formMessage" placeholder="Digite sua mensagem" required></textarea>
+                            <textarea id="formMessage" {...register("message")} rows={5} placeholder="Digite sua mensagem" required></textarea>
+                            <p>{errors.message?.message}</p>
                         </div>
-                        <Button text="Enviar" />
+
+                        <Button type="submit" text="Enviar" />
+
                     </form>
+
                 </section>
             </div>
 

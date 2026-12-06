@@ -12,6 +12,8 @@
     --white: #ffffff;
     /* Tom auxiliar derivado (NÃO é da paleta): texto secundário legível. */
     --mist: #a9b6c9;
+    --error-red: #f87171;
+    --success-green: #34d399;
 
 
     /* 2) Tokens semânticos (use ESTES nos componentes) */
@@ -29,6 +31,10 @@
     --color-accent: var(--tropical-teal);
     /* texto sobre o acento */
     --color-on-accent: var(--prussian-blue);
+    /* texto de erro */
+    --color-error: var(--error-red);
+    /* texto de sucesso */
+    --color-success: var(--success-green);
 
 
     /* 3) TIPOGRAFIA */
@@ -87,7 +93,16 @@ a:hover {
 /* ---------- Títulos ---------- */
 
 button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+
     cursor: pointer;
+    margin-top: 0.25rem;
+    padding: 0.7rem 1.75rem;
+    height: auto;
 
     color: var(--color-accent);
     font-family: var(--font-ui);

@@ -6,5 +6,5 @@ type Props = React.ComponentProps<"button"> & {
 
 export function Button({ text, ...rest }: Props) {
 
-    return <button type="button" className={styles.button} {...rest}> {text} </button>
+    return <button className={styles.button} {...rest}> {text} </button>
 }
