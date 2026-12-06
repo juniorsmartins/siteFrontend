@@ -4,11 +4,13 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
 import { Button } from "../components/Button";
+import { sendMessage } from "../services/api"
 
 const schema = z.object({
     name: z.string()
         .min(1, "Campo obrigatório")
-        .min(3, "Digite pelo menos 3 caracteres."),
+        .min(3, "Digite pelo menos 3 caracteres.")
+        .max(50, "Digite no máximo 50 caracteres."),
 
     email: z.email("E-mail inválido"),
 
@@ -17,7 +19,8 @@ const schema = z.object({
 
     message: z.string()
         .min(1, "Campo obrigatório")
-        .min(10, "Digite pelo menos dez caracteres."),
+        .min(10, "Digite pelo menos dez caracteres.")
+        .max(200, "Digite no máximo 200 caracteres."),
 });
 
 type Schema = z.infer<typeof schema>
@@ -25,11 +28,18 @@ type Schema = z.infer<typeof schema>
 export function Contato() {
 
     const { register, handleSubmit, formState: { errors } } = useForm<Schema>({
+        defaultValues: {
+            name: "",
+            email: "",
+            reason: "",
+            message: ""
+        },
         resolver: zodResolver(schema)
     });
 
-    function onSubmit(data: Schema) {
+    async function onSubmit(data: Schema) {
         console.log(data);
+        await sendMessage(data);
         console.log("Formulário enviado com sucesso.");
     }
 
@@ -95,7 +105,7 @@ export function Contato() {
 
                         <div className={styles.formColumn}>
                             <label className="formLabel">Motivo do contato</label>
-                            <select id="formReason" {...register("reason")} defaultValue={""} >
+                            <select id="formReason" {...register("reason")} >
                                 <option value="" disabled >Selecione uma opção</option>
                                 <option value="suggestion">Sugestão de Pauta / Denúncia</option>
                                 <option value="correction">Correção de Conteúdo</option>
