@@ -92,6 +92,7 @@ export function Contato() {
                                 <p>{errors.email?.message}</p>
                             </div>
                         </div>
+
                         <div className={styles.formColumn}>
                             <label className="formLabel">Motivo do contato</label>
                             <select id="formReason" {...register("reason")} defaultValue={""} >
@@ -104,6 +105,7 @@ export function Contato() {
                             </select>
                             <p>{errors.reason?.message}</p>
                         </div>
+
                         <div className={styles.formColumn}>
                             <label className="formLabel">Mensagem</label>
                             <textarea id="formMessage" {...register("message")} rows={5} placeholder="Digite sua mensagem" ></textarea>
