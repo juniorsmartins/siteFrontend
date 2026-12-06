@@ -7,8 +7,8 @@ export function Contato() {
         <main className={styles.main} >
 
             <div className={styles.containerHat}>
-                <h1 className={styles.title}>Fale Conosco</h1>
-                <h2 className={styles.subtitle}>Suas opiniões, sugestões de pauta e dúvidas são fundamentais para nosso trabalho.</h2>
+                <h1 className={styles.hatTitle}>Fale Conosco</h1>
+                <h2 className={styles.hatSubtitle}>Suas opiniões, sugestões de pauta e dúvidas são fundamentais para nosso trabalho.</h2>
             </div>
 
             <div className={styles.containerGrid}>
