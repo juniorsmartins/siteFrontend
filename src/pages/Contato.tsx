@@ -25,6 +25,12 @@ type Schema = z.infer<typeof schema>
 export function Contato() {
 
     const { register, handleSubmit, formState: { errors } } = useForm<Schema>({
+        defaultValues: {
+            name: "",
+            email: "",
+            reason: "",
+            message: ""
+        },
         resolver: zodResolver(schema)
     });
 
@@ -95,7 +101,7 @@ export function Contato() {
 
                         <div className={styles.formColumn}>
                             <label className="formLabel">Motivo do contato</label>
-                            <select id="formReason" {...register("reason")} defaultValue={""} >
+                            <select id="formReason" {...register("reason")} >
                                 <option value="" disabled >Selecione uma opção</option>
                                 <option value="suggestion">Sugestão de Pauta / Denúncia</option>
                                 <option value="correction">Correção de Conteúdo</option>
