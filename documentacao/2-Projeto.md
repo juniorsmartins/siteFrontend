@@ -35,7 +35,9 @@
 
 Permite criar rotas no React. Ex: definir que /home deve exibir o componente Home, que /sobre deve exibir o componente Sobre, que /contato deve exibir o componente Contato, etc. É ela quem faz o site parecer uma SPA, trocando o conteúdo da página sem recarregar a página inteira. 
 
-[**React Hook Form](https://react-hook-form.com/): uma biblioteca de formulários React de alto desempenho, flexível e extensível, com validação fácil de usar.
+[**React Hook Form**](https://react-hook-form.com/): uma biblioteca de formulários React de alto desempenho, flexível e extensível, com validação fácil de usar.
+
+[**Axios**](https://axios.rest/): é um cliente HTTP simples para navegadores e Node.js. Permite fazer requisições AJAX para APIs externas. Ex: buscar dados de uma API externa e exibir na tela. Outra alternativa é usar o Fetch API do próprio navegador, que é uma API nativa do JavaScript e não precisa ser instalada.
 
 
 ### Criar projeto
@@ -60,13 +62,16 @@ npm install @hookform/resolvers
 
 # instala biblioteca de validação (Zod)
 npm install zod
+
+# instala cliente HTTP para fazer requisições para APIs externas
+npm install axios
 ```
 
 
 ## Comandos úteis
 
 ```bash
-# atualizar versão do node.js (use LTS)
+# atualizar versão (Major.Minor.Patch) do node.js (use LTS)
 nvm install versao-desejada
 nvm install 26.14.0
 
@@ -82,6 +87,14 @@ npm i
 
 # inicia o servidor de desenvolvimento (abre o site no navegador)
 npm run dev
+
+# comando para atualizar/modificar para versão específica do React e React-dom
+npm install --save-exact react@versao-desejada react-dom@versao-desejada
+npm install --save-exact react@18.2.0 react-dom@18.2.0
+
+# também atualizar as tipagens
+npm install --save-exact @types/react@versao-desejada @types/react-dom@versao-desejada
+npm install --save-exact @types/react@18.2.0 @types/react-dom@18.2.0
 ```
 
 
@@ -95,8 +108,8 @@ npm run dev
 
 ## Referência
 
-1. [React Router](https://reactrouter.com/home);
-2. [React Hook Form](https://react-hook-form.com/);
-3. []()
-4. []()
+1. [React](https://react.dev/);
+2. [React Router](https://reactrouter.com/home);
+3. [React Hook Form](https://react-hook-form.com/);
+4. [Axios](https://axios.rest/);
 5. []()

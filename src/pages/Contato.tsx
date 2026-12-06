@@ -8,7 +8,8 @@ import { Button } from "../components/Button";
 const schema = z.object({
     name: z.string()
         .min(1, "Campo obrigatório")
-        .min(3, "Digite pelo menos 3 caracteres."),
+        .min(3, "Digite pelo menos 3 caracteres.")
+        .max(50, "Digite no máximo 50 caracteres."),
 
     email: z.email("E-mail inválido"),
 
@@ -17,7 +18,8 @@ const schema = z.object({
 
     message: z.string()
         .min(1, "Campo obrigatório")
-        .min(10, "Digite pelo menos dez caracteres."),
+        .min(10, "Digite pelo menos dez caracteres.")
+        .max(200, "Digite no máximo 200 caracteres."),
 });
 
 type Schema = z.infer<typeof schema>
