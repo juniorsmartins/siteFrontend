@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router";
 import { Home } from "../pages/Home";
-import { Sobre } from "../pages/Sobre";
-import { Contato } from "../pages/Contato";
+import { Sobre } from "../pages/About";
+import { Contato } from "../pages/Contact";
 import { NotFound } from "../pages/NotFound";
 import { Layout } from "../components/Layout";
 
